@@ -96,7 +96,7 @@ flowchart TD
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (v18.0 or v20/v22 recommended)
-- [Yarn](https://yarnpkg.com/) or `npm`
+- [pnpm](https://pnpm.io/) (or `npm`)
 - [PostgreSQL](https://www.postgresql.org/) (v14 or higher) or Docker
 
 ### Local Installation
@@ -109,7 +109,7 @@ flowchart TD
 
 2. **Install dependencies**:
    ```bash
-   yarn install
+   pnpm install
    # or
    npm install
    ```
@@ -129,7 +129,7 @@ flowchart TD
 
 4. **Start the development server**:
    ```bash
-   yarn dev
+   pnpm dev
    ```
 
 5. Access the application:
@@ -142,11 +142,11 @@ flowchart TD
 
 | Command | Description |
 |---|---|
-| `yarn dev` | Runs the Next.js development server with hot-reload and Turbopack. |
-| `yarn build` | Builds the optimized production application with standalone output. |
-| `yarn start` | Starts the production server from compiled assets. |
-| `yarn lint` | Runs [Oxlint](https://oxc.rs/) for ultra-fast code verification. |
-| `yarn payload` | Executes Payload CMS CLI commands. |
+| `pnpm dev` | Runs the Next.js development server with hot-reload and Turbopack. |
+| `pnpm build` | Builds the optimized production application with standalone output. |
+| `pnpm start` | Starts the production server from compiled assets. |
+| `pnpm lint` | Runs [Oxlint](https://oxc.rs/) for ultra-fast code verification. |
+| `pnpm payload` | Executes Payload CMS CLI commands. |
 
 ---
 

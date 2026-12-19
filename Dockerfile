@@ -7,14 +7,16 @@ WORKDIR /app
 
 # 2. Dependencies stage
 FROM base AS deps
-COPY package.json yarn.lock ./
-RUN yarn config set network-timeout 300000 && \
-    yarn config set network-concurrency 4 && \
-    yarn install --frozen-lockfile
+RUN corepack enable
+COPY package.json pnpm-lock.yaml ./
+RUN pnpm config set network-concurrency 4 && \
+    pnpm config set fetch-timeout 300000 && \
+    pnpm install --frozen-lockfile
 
 # 3. Builder stage
 FROM base AS builder
 WORKDIR /app
+RUN corepack enable
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
@@ -22,7 +24,7 @@ COPY . .
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN yarn build
+RUN pnpm build
 
 # 4. Production Runner stage
 FROM node:22-alpine AS runner
