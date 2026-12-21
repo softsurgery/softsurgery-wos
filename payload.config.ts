@@ -16,7 +16,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     meta: {
-      titleSuffix: "- SoftSurgery Web OS",
+      titleSuffix: "- softsurgery Web OS",
       icons: [
         {
           rel: "icon",

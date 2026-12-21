@@ -18,6 +18,7 @@
     "@payloadcms/next": "4.0.0-beta.4",
     "@payloadcms/plugin-form-builder": "4.0.0-beta.4",
     "@payloadcms/richtext-lexical": "4.0.0-beta.4",
+    "@payloadcms/ui": "4.0.0-beta.4",
     "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-query": "^5.104.1",

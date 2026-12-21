@@ -3,5 +3,305 @@
 
 @theme inline {
   --font-heading: var(--font-sans);
-  --font-sans: 'Montserrat Variable', 'Montserrat', sans-serif;
+  --font-sans: "Montserrat Variable", "Montserrat", sans-serif;
+}
+
+/* ==========================================================================
+   Windows 98 Login Dialog (scoped strictly to /admin/login)
+   Matches classic "Welcome to Windows" login prompt design
+   ========================================================================== */
+
+.template-minimal:has(.login__form) {
+  background-color: #008080 !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  padding: 24px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif !important;
+  color: #000000 !important;
+}
+
+.template-minimal:has(.login__form) .template-minimal__wrap {
+  position: relative;
+  width: 100% !important;
+  max-width: 500px !important;
+  padding: 0 0 18px 0 !important;
+  background-color: #c0c0c0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #dfdfdf,
+    inset -2px -2px #808080,
+    inset 2px 2px #ffffff,
+    2px 2px 0 rgba(0, 0, 0, 0.25) !important;
+  overflow: visible !important;
+}
+
+/* Classic Windows 98 active title bar */
+.template-minimal:has(.login__form) .template-minimal__wrap::before {
+  content: "Welcome to softsurgery Web OS";
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin: 3px 3px 0 3px;
+  padding: 0 42px 0 8px;
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+  color: #ffffff;
+  font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+
+/* Title bar ? and X decorative controls */
+.template-minimal:has(.login__form) .template-minimal__wrap::after {
+  content: "?";
+  position: absolute;
+  top: 7px;
+  right: 24px;
+  width: 16px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #c0c0c0;
+  color: #000000;
+  font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
+  pointer-events: none;
+}
+
+/* Header area: logo + prompt text */
+.template-minimal:has(.login__form) .login__brand {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 18px 18px 10px 18px !important;
+}
+
+.template-minimal:has(.login__form) .login__brand img {
+  width: 36px !important;
+  height: 36px !important;
+  border-radius: 0 !important;
+  flex-shrink: 0;
+}
+
+.template-minimal:has(.login__form) .login__brand span {
+  font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  color: #000000 !important;
+}
+
+/* Close X button in top-right corner of title bar */
+.template-minimal:has(.login__form) .login__brand::after {
+  content: "×";
+  position: absolute;
+  top: 7px;
+  right: 6px;
+  width: 16px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #c0c0c0;
+  color: #000000;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf;
+  pointer-events: none;
+}
+
+/* Form layout: inputs on the left, raised bevel buttons on the right */
+.template-minimal:has(.login__form) .login__form {
+  display: grid !important;
+  grid-template-columns: 1fr 94px !important;
+  gap: 12px 16px !important;
+  align-items: start !important;
+  padding: 4px 18px 0 68px !important;
+  margin: 0 !important;
+}
+
+.template-minimal:has(.login__form) .login__form::before {
+  content: "Type your email and password to log on.";
+  grid-column: 1 / -1;
+  font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif;
+  font-size: 11px;
+  color: #000000;
+  margin-bottom: -2px;
+}
+
+.template-minimal:has(.login__form) .login__form__inputWrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  margin: 0 !important;
+}
+
+.template-minimal:has(.login__form) .login__form .field-type {
+  display: grid !important;
+  grid-template-columns: 74px 1fr !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 0 !important;
+}
+
+.template-minimal:has(.login__form) .login__form .field-type .field-label {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  color: #000000 !important;
+  white-space: nowrap !important;
+}
+
+.template-minimal:has(.login__form) .login__form .field-type .required {
+  display: none !important;
+}
+
+.template-minimal:has(.login__form) .login__form .field-type__wrap {
+  width: 100% !important;
+}
+
+.template-minimal:has(.login__form) .login__form input[type="text"],
+.template-minimal:has(.login__form) .login__form input[type="email"],
+.template-minimal:has(.login__form) .login__form input[type="password"] {
+  width: 100% !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 2px 5px !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif !important;
+  font-size: 12px !important;
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #0a0a0a !important;
+  outline: none !important;
+}
+
+.template-minimal:has(.login__form) .login__form input:focus {
+  outline: none !important;
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px #808080,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #000000 !important;
+}
+
+/* Error tooltip row spans cleanly inside the input field column */
+.template-minimal:has(.login__form) .login__form .field-type .tooltip {
+  grid-column: 2 !important;
+  position: static !important;
+  margin-top: 2px !important;
+  font-size: 11px !important;
+}
+
+/* Right-side stacked Win98 buttons */
+.template-minimal:has(.login__form) .login__form__actions {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: stretch !important;
+}
+
+.template-minimal:has(.login__form) .login__form .form-submit {
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+.template-minimal:has(.login__form) .login__form .form-submit button,
+.template-minimal:has(.login__form) .login__form__forgotPassword {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 24px !important;
+  min-height: 24px !important;
+  padding: 2px 8px !important;
+  margin: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #c0c0c0 !important;
+  color: #000000 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  font-family: "MS Sans Serif", "Tahoma", Arial, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #ffffff,
+    inset -2px -2px #808080,
+    inset 2px 2px #dfdfdf !important;
+  cursor: pointer !important;
+}
+
+.template-minimal:has(.login__form) .login__form .form-submit button {
+  outline: 1px solid #000000 !important;
+  outline-offset: -1px !important;
+}
+
+.template-minimal:has(.login__form) .login__form .form-submit button:active,
+.template-minimal:has(.login__form) .login__form__forgotPassword:active {
+  box-shadow:
+    inset -1px -1px #ffffff,
+    inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px #808080 !important;
+  padding: 3px 7px 1px 9px !important;
+}
+
+.template-minimal:has(.login__form) .login__form__forgotPassword {
+  font-size: 10px !important;
+}
+
+.template-minimal:has(.login__form) .login__form .form-submit .btn__content {
+  font-size: 11px !important;
+  line-height: 1 !important;
+}
+
+@media (max-width: 520px) {
+  .template-minimal:has(.login__form) .login__form {
+    grid-template-columns: 1fr !important;
+    padding: 4px 16px 0 16px !important;
+  }
+
+  .template-minimal:has(.login__form) .login__form .field-type {
+    grid-template-columns: 1fr !important;
+    gap: 4px !important;
+  }
+
+  .template-minimal:has(.login__form) .login__form__actions {
+    flex-direction: row !important;
+  }
 }

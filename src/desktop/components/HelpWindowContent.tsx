@@ -41,7 +41,12 @@ export function HelpWindowContent({ onClose }: HelpWindowContentProps) {
       <div
         className="window"
         role="tabpanel"
-        style={{ flex: 1, display: "flex", flexDirection: "column", minHeight: 0 }}
+        style={{
+          flex: 1,
+          display: "flex",
+          flexDirection: "column",
+          minHeight: 0,
+        }}
       >
         <div
           className="window-body"
@@ -55,12 +60,12 @@ export function HelpWindowContent({ onClose }: HelpWindowContentProps) {
         >
           {activeTab === "contents" ? (
             <div className="win98-help-content">
-              <h3>Welcome to SoftSurgery Web OS</h3>
+              <h3>Welcome to softsurgery Web OS</h3>
               <p>
-                A classic <strong>Windows 98</strong> style web desktop
-                powered by <strong>98.css</strong> and{" "}
-                <strong>Payload CMS</strong> for hosting multiple applications
-                such as <strong>Web Visualizer</strong>.
+                A classic <strong>Windows 98</strong> style web desktop powered
+                by <strong>98.css</strong> and <strong>Payload CMS</strong> for
+                hosting multiple applications such as{" "}
+                <strong>Web Visualizer</strong>.
               </p>
               <ul>
                 <li>
@@ -92,7 +97,7 @@ export function HelpWindowContent({ onClose }: HelpWindowContentProps) {
             </div>
           ) : (
             <div className="win98-help-content">
-              <h3>About SoftSurgery Web OS</h3>
+              <h3>About softsurgery Web OS</h3>
               <p>Version 2.0 (Windows 98 Edition)</p>
               <p>
                 Built with <strong>Next.js 16</strong>,{" "}

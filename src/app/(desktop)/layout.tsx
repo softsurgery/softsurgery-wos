@@ -3,9 +3,9 @@ import "98.css";
 import "./desktop.css";
 
 export const metadata: Metadata = {
-  title: "SoftSurgery Web OS",
+  title: "softsurgery Web OS",
   description:
-    "SoftSurgery Web OS — a classic Windows 98 style web desktop environment hosting apps like Web Visualizer, built with Next.js, Payload CMS, and 98.css",
+    "softsurgery Web OS — a classic Windows 98 style web desktop environment hosting apps like Web Visualizer, built with Next.js, Payload CMS, and 98.css",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },

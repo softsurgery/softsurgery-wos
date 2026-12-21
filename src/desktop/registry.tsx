@@ -7,7 +7,7 @@ import { ComputerIcon, HelpIcon } from "./components/icons";
 import type { DesktopAppDefinition } from "./types";
 
 /**
- * Central registry of applications installed in SoftSurgery Web OS.
+ * Central registry of applications installed in softsurgery Web OS.
  * To add a new application:
  *  1. Create its self-contained implementation under `src/apps/<app-id>/`.
  *  2. Register its metadata and `render` function below.
@@ -42,7 +42,7 @@ export const DESKTOP_APPS: DesktopAppDefinition[] = [
     renderIcon: (size) => <HelpIcon size={size} />,
     defaultSize: { width: 450, height: 340 },
     showInStartMenu: false,
-    getStatusFields: () => ["Ready", "SoftSurgery Web OS"],
+    getStatusFields: () => ["Ready", "softsurgery Web OS"],
     render: ({ closeWindow }) => <HelpWindowContent onClose={closeWindow} />,
   },
 ];

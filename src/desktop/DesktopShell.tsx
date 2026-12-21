@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import Link from "next/link";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { UrlEntry } from "@/types";
@@ -65,7 +71,8 @@ function clampAndSnapIconPosition(
     (pos.y - ICON_GRID_ORIGIN_Y) / ICON_CELL_HEIGHT,
   );
 
-  const snappedX = ICON_GRID_ORIGIN_X + Math.max(0, snappedCol) * ICON_CELL_WIDTH;
+  const snappedX =
+    ICON_GRID_ORIGIN_X + Math.max(0, snappedCol) * ICON_CELL_WIDTH;
   const snappedY =
     ICON_GRID_ORIGIN_Y + Math.max(0, snappedRow) * ICON_CELL_HEIGHT;
 
@@ -103,10 +110,7 @@ function DesktopInner({
   const zCounterRef = useRef(20);
   const autoOpenedRef = useRef(false);
 
-  const launchParams = useMemo(
-    () => rawLaunchParams ?? {},
-    [rawLaunchParams],
-  );
+  const launchParams = useMemo(() => rawLaunchParams ?? {}, [rawLaunchParams]);
 
   const [selectedShortcut, setSelectedShortcut] = useState<string | null>(null);
   const [iconPositions, setIconPositions] = useState<
@@ -153,10 +157,7 @@ function DesktopInner({
 
       const dx = event.clientX - drag.startX;
       const dy = event.clientY - drag.startY;
-      if (
-        !drag.hasMoved &&
-        Math.hypot(dx, dy) < ICON_DRAG_THRESHOLD
-      ) {
+      if (!drag.hasMoved && Math.hypot(dx, dy) < ICON_DRAG_THRESHOLD) {
         return;
       }
 
@@ -168,7 +169,9 @@ function DesktopInner({
 
       const bounds = desktopRef.current?.getBoundingClientRect();
       const maxX = bounds ? Math.max(0, bounds.width - 78) : window.innerWidth;
-      const maxY = bounds ? Math.max(0, bounds.height - 72) : window.innerHeight;
+      const maxY = bounds
+        ? Math.max(0, bounds.height - 72)
+        : window.innerHeight;
 
       const nextX = Math.min(Math.max(0, drag.originPos.x + dx), maxX);
       const nextY = Math.min(Math.max(0, drag.originPos.y + dy), maxY);
@@ -682,7 +685,7 @@ function DesktopInner({
       {/* Start Menu */}
       {isStartMenuOpen && (
         <div className="win98-start-menu" role="menu" aria-label="Start menu">
-          <div className="win98-start-menu-banner">SoftSurgery OS</div>
+          <div className="win98-start-menu-banner">softsurgery OS</div>
           <div className="win98-start-menu-items">
             <div className="win98-start-menu-section">Apps</div>
             {DESKTOP_APPS.filter((a) => a.showInStartMenu !== false).map(
