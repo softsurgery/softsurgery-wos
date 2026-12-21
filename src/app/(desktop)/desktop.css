@@ -255,6 +255,223 @@ body.win98-interacting iframe {
   cursor: nesw-resize;
 }
 
+/* Windows 98 HTML Help Viewer (classic hh.exe layout) */
+.win98-help-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+}
+
+.win98-help-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #808080;
+  box-shadow: 0 1px 0 #ffffff;
+  flex-shrink: 0;
+}
+
+.win98-help-toolbtn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 52px;
+  min-height: 40px;
+  padding: 3px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: #000000;
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.win98-help-toolbtn:hover:not(:disabled) {
+  border-top: 1px solid #ffffff;
+  border-left: 1px solid #ffffff;
+  border-right: 1px solid #808080;
+  border-bottom: 1px solid #808080;
+}
+
+.win98-help-toolbtn:active:not(:disabled) {
+  border-top: 1px solid #808080;
+  border-left: 1px solid #808080;
+  border-right: 1px solid #ffffff;
+  border-bottom: 1px solid #ffffff;
+}
+
+.win98-help-toolbtn:disabled {
+  color: #808080;
+  cursor: default;
+  text-shadow: 1px 1px 0 #ffffff;
+}
+
+.win98-help-split {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+}
+
+.win98-help-sidebar {
+  width: 235px;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex-shrink: 0;
+}
+
+.win98-help-tabs {
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+.win98-help-tabpanel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  background-color: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf,
+    inset -2px -2px #808080, inset 2px 2px #ffffff;
+}
+
+.win98-help-tree,
+.win98-help-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background-color: #ffffff;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #dfdfdf;
+  border-bottom: 2px solid #dfdfdf;
+  padding: 2px 0;
+}
+
+.win98-help-tree-item {
+  width: 100%;
+  min-width: 0;
+  min-height: 20px;
+  padding: 2px 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #000000;
+  text-align: left;
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.win98-help-tree-item:hover {
+  background-color: #eaeaea;
+}
+
+.win98-help-tree-item.is-selected,
+.win98-help-tree-item.is-selected:hover {
+  background-color: #000080;
+  color: #ffffff;
+  outline: 1px dotted #ffff00;
+  outline-offset: -1px;
+}
+
+.win98-help-tree-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.win98-help-tree-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win98-help-search-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+}
+
+.win98-help-search-pane input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  height: 22px;
+  background-color: #ffffff;
+}
+
+.win98-help-viewer {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  background-color: #ffffff;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #dfdfdf;
+  border-bottom: 2px solid #dfdfdf;
+  padding: 14px 18px;
+  user-select: text;
+}
+
+.win98-help-doc {
+  font-family: Arial, "MS Sans Serif", sans-serif;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #000000;
+}
+
+.win98-help-doc h3 {
+  margin: 0 0 12px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.win98-help-doc p {
+  margin: 0 0 10px 0;
+}
+
+.win98-help-doc ul,
+.win98-help-doc ol {
+  margin: 0 0 10px 0;
+  padding-left: 20px;
+}
+
+.win98-help-doc li {
+  margin-bottom: 5px;
+}
+
+.win98-help-radio-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.win98-help-radio {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+}
+
 /* Classic diagonal resize grip in bottom-right corner */
 .win98-resize-grip {
   position: absolute;

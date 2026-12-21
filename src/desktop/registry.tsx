@@ -40,7 +40,7 @@ export const DESKTOP_APPS: DesktopAppDefinition[] = [
     id: "help",
     label: "Help",
     renderIcon: (size) => <HelpIcon size={size} />,
-    defaultSize: { width: 450, height: 340 },
+    defaultSize: { width: 720, height: 480 },
     showInStartMenu: false,
     getStatusFields: () => ["Ready", "softsurgery Web OS"],
     render: ({ closeWindow }) => <HelpWindowContent onClose={closeWindow} />,
