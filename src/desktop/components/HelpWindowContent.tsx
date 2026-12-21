@@ -55,11 +55,12 @@ export function HelpWindowContent({ onClose }: HelpWindowContentProps) {
         >
           {activeTab === "contents" ? (
             <div className="win98-help-content">
-              <h3>Welcome to Web Visualizer 98</h3>
+              <h3>Welcome to SoftSurgery Web OS</h3>
               <p>
-                Organize and preview multiple websites simultaneously on a
-                classic <strong>Windows 98</strong> desktop powered by{" "}
-                <strong>98.css</strong> and <strong>Payload CMS</strong>.
+                A classic <strong>Windows 98</strong> style web desktop
+                powered by <strong>98.css</strong> and{" "}
+                <strong>Payload CMS</strong> for hosting multiple applications
+                such as <strong>Web Visualizer</strong>.
               </p>
               <ul>
                 <li>
@@ -91,7 +92,7 @@ export function HelpWindowContent({ onClose }: HelpWindowContentProps) {
             </div>
           ) : (
             <div className="win98-help-content">
-              <h3>About Web Visualizer 98</h3>
+              <h3>About SoftSurgery Web OS</h3>
               <p>Version 2.0 (Windows 98 Edition)</p>
               <p>
                 Built with <strong>Next.js 16</strong>,{" "}

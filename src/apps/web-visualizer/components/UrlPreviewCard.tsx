@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { useCheckFrameableQuery } from "@/api/queries";
-import { GlobeIcon } from "./icons";
+import { GlobeIcon } from "@/desktop/components/icons";
 
 const DESKTOP_WIDTH = 1280;
 const DESKTOP_HEIGHT = 800;

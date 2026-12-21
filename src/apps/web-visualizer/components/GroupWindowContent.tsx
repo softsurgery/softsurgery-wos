@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import type { Group, LayoutType, UrlEntry } from "@/types";
 import { UrlPreviewCard } from "./UrlPreviewCard";
-import { GlobeIcon } from "./icons";
+import { GlobeIcon } from "@/desktop/components/icons";
 
 interface GroupWindowContentProps {
   group: Group;

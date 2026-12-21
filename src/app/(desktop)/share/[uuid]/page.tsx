@@ -1,4 +1,4 @@
-import { Windows98Desktop } from "@/components/desktop/Windows98Desktop";
+import { DesktopShell } from "@/desktop/DesktopShell";
 import { getPayloadUser } from "@/lib/payload-auth";
 
 export const dynamic = "force-dynamic";
@@ -12,10 +12,11 @@ export default async function SharePage({
   const user = await getPayloadUser();
 
   return (
-    <Windows98Desktop
+    <DesktopShell
       userEmail={user?.email ?? null}
-      isSharedMode={true}
-      shareUuid={uuid}
+      initialAppId="web-visualizer"
+      initialAppMaximize={true}
+      launchParams={{ isSharedMode: true, shareUuid: uuid }}
     />
   );
 }

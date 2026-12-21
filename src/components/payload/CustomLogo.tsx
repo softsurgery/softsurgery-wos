@@ -12,12 +12,12 @@ export const Logo = ({ className }: LogoProps) => {
     >
       <img
         src="/logo.svg"
-        alt="Web Visualizer Logo"
+        alt="SoftSurgery Web OS Logo"
         width={28}
         height={28}
         className="size-7 rounded-md object-contain"
       />
-      <span className="text-xl font-semibold tracking-tight">Web Visualizer</span>
+      <span className="text-xl font-semibold tracking-tight">SoftSurgery Web OS</span>
     </div>
   );
 };
@@ -26,7 +26,7 @@ export const Icon = ({ className }: LogoProps) => {
   return (
     <img
       src="/logo.svg"
-      alt="Web Visualizer Icon"
+      alt="SoftSurgery Web OS Icon"
       width={24}
       height={24}
       className={cn("size-6 rounded-md object-contain", className)}

@@ -2,16 +2,20 @@
 
 import React, { useEffect, useState } from "react";
 import type { Group, UrlEntry } from "@/types";
-import { useVisualizerStore } from "@/hooks/useVisualizer";
-import { GroupWindowContent } from "../GroupWindowContent";
-import { SettingsWindowContent } from "../SettingsWindowContent";
+import { ConfirmDialog } from "@/desktop/components/ConfirmDialog";
 import {
-  ConfirmDialog,
+  FolderIcon,
+  SettingsIcon,
+  ShareBadgeIcon,
+} from "@/desktop/components/icons";
+import { useVisualizerStore } from "./hooks/useVisualizer";
+import { GroupWindowContent } from "./components/GroupWindowContent";
+import { SettingsWindowContent } from "./components/SettingsWindowContent";
+import {
   GroupDialog,
   ShareDialog,
   UrlDialog,
-} from "../DialogWindows";
-import { FolderIcon, SettingsIcon, ShareBadgeIcon } from "../icons";
+} from "./components/DialogWindows";
 
 type ModalState =
   | { type: "none" }

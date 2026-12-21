@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { Windows98Desktop } from "@/components/desktop/Windows98Desktop";
+import { DesktopShell } from "@/desktop/DesktopShell";
 import { getPayloadUser, loginRedirectPath } from "@/lib/payload-auth";
 
 export const dynamic = "force-dynamic";
@@ -20,5 +20,5 @@ export default async function HomePage({
     redirect(loginRedirectPath("/"));
   }
 
-  return <Windows98Desktop userEmail={user.email} />;
+  return <DesktopShell userEmail={user.email} />;
 }
