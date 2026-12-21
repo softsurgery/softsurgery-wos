@@ -12,6 +12,7 @@
     "payload": "payload"
   },
   "dependencies": {
+    "98.css": "^0.1.21",
     "@fontsource-variable/montserrat": "^5.3.0",
     "@payloadcms/db-postgres": "4.0.0-beta.4",
     "@payloadcms/next": "4.0.0-beta.4",
