@@ -8,10 +8,10 @@ export const metadata: Metadata = {
     "SoftSurgery Web OS — a classic Windows 98 style web desktop environment hosting apps like Web Visualizer, built with Next.js, Payload CMS, and 98.css",
   icons: {
     icon: [
-      { url: "/logo.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/logo.png", type: "image/png" },
     ],
-    apple: "/logo.svg",
+    apple: "/apple-icon.png",
   },
 };
 

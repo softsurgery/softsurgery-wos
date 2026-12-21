@@ -6,18 +6,20 @@ interface IconProps {
 
 export function WindowsLogoIcon({ size = 16 }: IconProps) {
   return (
-    <svg
+    <img
+      src="/logo.png"
+      alt=""
       width={size}
       height={size}
-      viewBox="0 0 16 16"
       aria-hidden="true"
-      shapeRendering="crispEdges"
-    >
-      <rect x="2" y="2" width="5" height="5" fill="#ff0000" />
-      <rect x="9" y="2" width="5" height="5" fill="#008000" />
-      <rect x="2" y="9" width="5" height="5" fill="#0000ff" />
-      <rect x="9" y="9" width="5" height="5" fill="#ffff00" />
-    </svg>
+      style={{
+        width: size,
+        height: size,
+        objectFit: "contain",
+        display: "block",
+        flexShrink: 0,
+      }}
+    />
   );
 }
 

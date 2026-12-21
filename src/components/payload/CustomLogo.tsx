@@ -11,7 +11,7 @@ export const Logo = ({ className }: LogoProps) => {
       className={cn("flex items-center gap-2.5 text-(--theme-text)", className)}
     >
       <img
-        src="/logo.svg"
+        src="/logo.png"
         alt="SoftSurgery Web OS Logo"
         width={28}
         height={28}
@@ -25,7 +25,7 @@ export const Logo = ({ className }: LogoProps) => {
 export const Icon = ({ className }: LogoProps) => {
   return (
     <img
-      src="/logo.svg"
+      src="/logo.png"
       alt="SoftSurgery Web OS Icon"
       width={24}
       height={24}

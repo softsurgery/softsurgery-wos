@@ -16,12 +16,12 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     meta: {
-      titleSuffix: "- Web Visualizer",
+      titleSuffix: "- SoftSurgery Web OS",
       icons: [
         {
           rel: "icon",
-          type: "image/svg+xml",
-          url: "/logo.svg",
+          type: "image/png",
+          url: "/logo.png",
         },
       ],
     },
