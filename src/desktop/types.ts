@@ -8,6 +8,8 @@ export interface DesktopAppContext {
   userEmail?: string | null;
   launchParams: LaunchParams;
   openBrowser: (entry: UrlEntry) => void;
+  openApp: (appId: string, maximize?: boolean) => void;
+  arrangeIcons: () => void;
   closeWindow: () => void;
 }
 

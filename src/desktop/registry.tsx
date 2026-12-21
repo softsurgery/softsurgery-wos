@@ -2,8 +2,9 @@
 
 import React from "react";
 import { WebVisualizerApp } from "@/apps/web-visualizer/WebVisualizerApp";
+import { ControlPanelApp } from "@/apps/control-panel/ControlPanelApp";
 import { HelpWindowContent } from "./components/HelpWindowContent";
-import { ComputerIcon, HelpIcon } from "./components/icons";
+import { AdminIcon, ComputerIcon, HelpIcon } from "./components/icons";
 import type { DesktopAppDefinition } from "./types";
 
 /**
@@ -35,6 +36,14 @@ export const DESKTOP_APPS: DesktopAppDefinition[] = [
         onCloseApp={closeWindow}
       />
     ),
+  },
+  {
+    id: "control-panel",
+    label: "Control Panel",
+    renderIcon: (size) => <AdminIcon size={size} />,
+    defaultSize: { width: 760, height: 500 },
+    getStatusFields: () => ["10 object(s)", "My Computer"],
+    render: (context) => <ControlPanelApp {...context} />,
   },
   {
     id: "help",

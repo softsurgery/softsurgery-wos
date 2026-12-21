@@ -27,6 +27,10 @@ import {
   WindowsLogoIcon,
 } from "./components/icons";
 import { DESKTOP_APPS, getDesktopApp } from "./registry";
+import {
+  getPatternBackgroundImage,
+  useDesktopSettings,
+} from "./settings";
 import type {
   DesktopAppContext,
   DesktopShellProps,
@@ -124,6 +128,7 @@ function DesktopInner({
   const [contextMenu, setContextMenu] =
     useState<DesktopContextMenuState | null>(null);
   const [clock, setClock] = useState("");
+  const { settings } = useDesktopSettings();
 
   useEffect(() => {
     try {
@@ -220,6 +225,7 @@ function DesktopInner({
       new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",
+        hour12: !settings.clock24h,
       });
 
     setClock(formatClock());
@@ -227,7 +233,7 @@ function DesktopInner({
       setClock(formatClock());
     }, 30_000);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [settings.clock24h]);
 
   const getNextZ = useCallback(() => {
     zCounterRef.current += 1;
@@ -536,8 +542,30 @@ function DesktopInner({
     }
   };
 
+  const desktopFontFamily =
+    settings.fontMode === "mono"
+      ? '"Courier New", monospace'
+      : settings.fontMode === "sans"
+        ? "Arial, Helvetica, sans-serif"
+        : undefined;
+
   return (
-    <div className="win98-desktop">
+    <div
+      className={`win98-desktop${
+        settings.showIconShadow ? "" : " is-no-icon-shadow"
+      }`}
+      style={{
+        backgroundColor: settings.wallpaperColor,
+        backgroundImage: getPatternBackgroundImage(settings.wallpaperPattern),
+        backgroundSize:
+          settings.wallpaperPattern === "dots"
+            ? "16px 16px"
+            : settings.wallpaperPattern === "grid"
+              ? "24px 24px"
+              : undefined,
+        fontFamily: desktopFontFamily,
+      }}
+    >
       <div
         ref={desktopRef}
         className="win98-desktop-area"
@@ -643,6 +671,8 @@ function DesktopInner({
               userEmail,
               launchParams,
               openBrowser: openBrowserWindow,
+              openApp,
+              arrangeIcons,
               closeWindow: () => closeWindow(win.id),
             };
 
