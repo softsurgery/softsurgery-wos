@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export interface WindowPosition {
   x: number;
@@ -11,6 +11,39 @@ export interface WindowSize {
   width: number;
   height: number;
 }
+
+type ResizeDirection = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
+
+const RESIZE_HANDLES: ResizeDirection[] = [
+  "n",
+  "s",
+  "e",
+  "w",
+  "ne",
+  "nw",
+  "se",
+  "sw",
+];
+
+const MIN_WIDTH = 260;
+const MIN_HEIGHT = 160;
+
+interface DragState {
+  mode: "move";
+  offsetX: number;
+  offsetY: number;
+}
+
+interface ResizeState {
+  mode: "resize";
+  direction: ResizeDirection;
+  startX: number;
+  startY: number;
+  startPos: WindowPosition;
+  startSize: WindowSize;
+}
+
+type InteractionState = DragState | ResizeState;
 
 interface Win98WindowProps {
   id: string;
@@ -24,6 +57,7 @@ interface Win98WindowProps {
   desktopRef: React.RefObject<HTMLDivElement | null>;
   onFocus: (id: string) => void;
   onMove: (id: string, pos: WindowPosition) => void;
+  onResize: (id: string, pos: WindowPosition, size: WindowSize) => void;
   onMinimize: (id: string) => void;
   onToggleMaximize: (id: string) => void;
   onClose: (id: string) => void;
@@ -44,6 +78,7 @@ export function Win98Window({
   desktopRef,
   onFocus,
   onMove,
+  onResize,
   onMinimize,
   onToggleMaximize,
   onClose,
@@ -51,58 +86,145 @@ export function Win98Window({
   scrollableBody = false,
   children,
 }: Win98WindowProps) {
-  const dragOffsetRef = useRef<WindowPosition | null>(null);
+  const interactionRef = useRef<InteractionState | null>(null);
+  const [isInteracting, setIsInteracting] = useState(false);
 
   useEffect(() => {
     const handlePointerMove = (event: PointerEvent) => {
-      if (!dragOffsetRef.current || isMaximized) return;
+      const interaction = interactionRef.current;
+      if (!interaction || isMaximized) return;
 
       const bounds = desktopRef.current?.getBoundingClientRect();
-      const maxX = bounds ? Math.max(0, bounds.width - 120) : window.innerWidth;
-      const maxY = bounds
-        ? Math.max(0, bounds.height - 48)
-        : window.innerHeight;
+      const boundsWidth = bounds ? bounds.width : window.innerWidth;
+      const boundsHeight = bounds ? bounds.height : window.innerHeight;
 
-      const nextX = Math.min(
-        Math.max(0, event.clientX - dragOffsetRef.current.x),
-        maxX,
-      );
-      const nextY = Math.min(
-        Math.max(0, event.clientY - dragOffsetRef.current.y),
-        maxY,
-      );
+      if (interaction.mode === "move") {
+        const maxX = Math.max(0, boundsWidth - 120);
+        const maxY = Math.max(0, boundsHeight - 48);
 
-      onMove(id, { x: nextX, y: nextY });
+        const nextX = Math.min(
+          Math.max(0, event.clientX - interaction.offsetX),
+          maxX,
+        );
+        const nextY = Math.min(
+          Math.max(0, event.clientY - interaction.offsetY),
+          maxY,
+        );
+
+        onMove(id, { x: nextX, y: nextY });
+        return;
+      }
+
+      const { direction, startX, startY, startPos, startSize } = interaction;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+
+      let nextLeft = startPos.x;
+      let nextTop = startPos.y;
+      let nextWidth = startSize.width;
+      let nextHeight = startSize.height;
+
+      if (direction.includes("e")) {
+        const maxWidth = Math.max(MIN_WIDTH, boundsWidth - startPos.x);
+        nextWidth = Math.min(Math.max(MIN_WIDTH, startSize.width + dx), maxWidth);
+      }
+
+      if (direction.includes("s")) {
+        const maxHeight = Math.max(MIN_HEIGHT, boundsHeight - startPos.y);
+        nextHeight = Math.min(
+          Math.max(MIN_HEIGHT, startSize.height + dy),
+          maxHeight,
+        );
+      }
+
+      if (direction.includes("w")) {
+        const rightEdge = startPos.x + startSize.width;
+        const proposedLeft = Math.min(
+          Math.max(0, startPos.x + dx),
+          rightEdge - MIN_WIDTH,
+        );
+        nextLeft = proposedLeft;
+        nextWidth = rightEdge - proposedLeft;
+      }
+
+      if (direction.includes("n")) {
+        const bottomEdge = startPos.y + startSize.height;
+        const proposedTop = Math.min(
+          Math.max(0, startPos.y + dy),
+          bottomEdge - MIN_HEIGHT,
+        );
+        nextTop = proposedTop;
+        nextHeight = bottomEdge - proposedTop;
+      }
+
+      onResize(
+        id,
+        { x: nextLeft, y: nextTop },
+        { width: nextWidth, height: nextHeight },
+      );
     };
 
     const handlePointerUp = () => {
-      dragOffsetRef.current = null;
+      if (!interactionRef.current) return;
+      interactionRef.current = null;
+      setIsInteracting(false);
+      document.body.classList.remove("win98-interacting");
     };
 
     window.addEventListener("pointermove", handlePointerMove);
     window.addEventListener("pointerup", handlePointerUp);
+    window.addEventListener("pointercancel", handlePointerUp);
     return () => {
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
+      window.removeEventListener("pointercancel", handlePointerUp);
+      document.body.classList.remove("win98-interacting");
     };
-  }, [desktopRef, id, isMaximized, onMove]);
+  }, [desktopRef, id, isMaximized, onMove, onResize]);
 
   const handleTitleBarPointerDown = (
     event: React.PointerEvent<HTMLDivElement>,
   ) => {
+    if (event.button !== 0) return;
     onFocus(id);
     if (isMaximized) return;
     if ((event.target as HTMLElement).closest("button")) return;
 
-    dragOffsetRef.current = {
-      x: event.clientX - position.x,
-      y: event.clientY - position.y,
+    interactionRef.current = {
+      mode: "move",
+      offsetX: event.clientX - position.x,
+      offsetY: event.clientY - position.y,
     };
+    setIsInteracting(true);
+    document.body.classList.add("win98-interacting");
+  };
+
+  const handleResizePointerDown = (
+    direction: ResizeDirection,
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (event.button !== 0 || isMaximized) return;
+    event.preventDefault();
+    event.stopPropagation();
+    onFocus(id);
+
+    interactionRef.current = {
+      mode: "resize",
+      direction,
+      startX: event.clientX,
+      startY: event.clientY,
+      startPos: { ...position },
+      startSize: { ...size },
+    };
+    setIsInteracting(true);
+    document.body.classList.add("win98-interacting");
   };
 
   return (
     <div
-      className={`window win98-window${isMaximized ? " is-maximized" : ""}`}
+      className={`window win98-window${isMaximized ? " is-maximized" : ""}${
+        isInteracting ? " is-interacting" : ""
+      }`}
       style={
         isMaximized
           ? { zIndex }
@@ -111,8 +233,6 @@ export function Win98Window({
               top: `${position.y}px`,
               width: `${size.width}px`,
               height: `${size.height}px`,
-              maxWidth: "calc(100% - 8px)",
-              maxHeight: "calc(100% - 8px)",
               zIndex,
             }
       }
@@ -164,6 +284,20 @@ export function Win98Window({
             </p>
           ))}
         </div>
+      )}
+
+      {!isMaximized && (
+        <>
+          <div className="win98-resize-grip" aria-hidden="true" />
+          {RESIZE_HANDLES.map((direction) => (
+            <div
+              key={direction}
+              className={`win98-resize-handle win98-resize-${direction}`}
+              onPointerDown={(event) => handleResizePointerDown(direction, event)}
+              aria-hidden="true"
+            />
+          ))}
+        </>
       )}
     </div>
   );

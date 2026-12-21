@@ -28,24 +28,24 @@ body.win98-body {
 .win98-desktop-area {
   position: relative;
   flex: 1;
-  padding: 12px;
+  padding: 0;
   overflow: hidden;
 }
 
-/* Desktop Icons Grid — column-first like classic Windows */
+/* Prevent iframes from swallowing pointer events during drag or resize */
+body.win98-interacting iframe {
+  pointer-events: none !important;
+}
+
+/* Desktop Icons Layer — freely movable shortcuts with grid snapping */
 .win98-icon-grid {
-  display: flex;
-  flex-direction: column;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  align-items: flex-start;
-  gap: 10px 8px;
+  position: relative;
+  width: 100%;
   height: 100%;
-  width: max-content;
-  max-width: 100%;
 }
 
 .win98-shortcut {
+  position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -62,6 +62,12 @@ body.win98-body {
   box-shadow: none;
   min-width: 0;
   min-height: 0;
+  touch-action: none;
+}
+
+.win98-shortcut.is-dragging {
+  opacity: 0.78;
+  cursor: grabbing;
 }
 
 .win98-shortcut:hover,
@@ -176,6 +182,173 @@ body.win98-body {
 
 .win98-window .status-bar {
   flex-shrink: 0;
+}
+
+/* Window Resize Handles (8-direction) */
+.win98-resize-handle {
+  position: absolute;
+  z-index: 5;
+  touch-action: none;
+}
+
+.win98-resize-n {
+  top: -3px;
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.win98-resize-s {
+  bottom: -3px;
+  left: 8px;
+  right: 8px;
+  height: 6px;
+  cursor: ns-resize;
+}
+
+.win98-resize-e {
+  top: 8px;
+  bottom: 8px;
+  right: -3px;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.win98-resize-w {
+  top: 8px;
+  bottom: 8px;
+  left: -3px;
+  width: 6px;
+  cursor: ew-resize;
+}
+
+.win98-resize-ne {
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  cursor: nesw-resize;
+}
+
+.win98-resize-nw {
+  top: -4px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  cursor: nwse-resize;
+}
+
+.win98-resize-se {
+  bottom: -4px;
+  right: -4px;
+  width: 12px;
+  height: 12px;
+  cursor: nwse-resize;
+}
+
+.win98-resize-sw {
+  bottom: -4px;
+  left: -4px;
+  width: 10px;
+  height: 10px;
+  cursor: nesw-resize;
+}
+
+/* Classic diagonal resize grip in bottom-right corner */
+.win98-resize-grip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  z-index: 4;
+  background-image: linear-gradient(
+    135deg,
+    transparent 0%,
+    transparent 42%,
+    #808080 42%,
+    #808080 50%,
+    #ffffff 50%,
+    #ffffff 56%,
+    transparent 56%,
+    transparent 68%,
+    #808080 68%,
+    #808080 76%,
+    #ffffff 76%,
+    #ffffff 82%,
+    transparent 82%
+  );
+}
+
+/* Right-click Context Menu */
+.win98-context-menu {
+  position: fixed;
+  z-index: 12000;
+  min-width: 170px;
+  padding: 2px;
+  background-color: #c0c0c0;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #dfdfdf,
+    inset -2px -2px #808080, inset 2px 2px #ffffff,
+    2px 2px 0 rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.win98-context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 22px;
+  padding: 3px 10px 3px 6px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #000000;
+  font-family: "Pixelated MS Sans Serif", Arial, sans-serif;
+  font-size: 11px;
+  text-align: left;
+  cursor: default;
+}
+
+.win98-context-menu-item.is-bold {
+  font-weight: bold;
+}
+
+.win98-context-menu-item:hover:not(:disabled),
+.win98-context-menu-item:focus-visible:not(:disabled) {
+  background-color: #000080;
+  color: #ffffff;
+  outline: none;
+  box-shadow: none;
+}
+
+.win98-context-menu-item:disabled {
+  color: #808080;
+  text-shadow: 1px 1px 0 #ffffff;
+}
+
+.win98-context-menu-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.win98-context-menu-label {
+  white-space: nowrap;
+}
+
+.win98-context-menu-separator {
+  height: 1px;
+  margin: 3px 4px;
+  background-color: #808080;
+  border-bottom: 1px solid #ffffff;
 }
 
 /* Toolbars inside Explorer / Browser windows */
