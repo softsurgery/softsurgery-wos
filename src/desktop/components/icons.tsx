@@ -53,6 +53,7 @@ export function WindowsLogoIcon({ size = 16 }: IconProps) {
       style={{
         width: size,
         height: size,
+        imageRendering: "pixelated",
         objectFit: "contain",
         display: "block",
         flexShrink: 0,

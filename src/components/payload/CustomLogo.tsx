@@ -15,7 +15,8 @@ export const Logo = ({ className }: LogoProps) => {
         alt="softsurgery Web OS Logo"
         width={28}
         height={28}
-        className="size-7 rounded-md object-contain"
+        className="size-7 object-contain"
+        style={{ imageRendering: "pixelated" }}
       />
       <span className="text-xl font-semibold tracking-tight">
         softsurgery Web OS
@@ -31,7 +32,8 @@ export const Icon = ({ className }: LogoProps) => {
       alt="softsurgery Web OS Icon"
       width={24}
       height={24}
-      className={cn("size-6 rounded-md object-contain", className)}
+      className={cn("size-6 object-contain", className)}
+      style={{ imageRendering: "pixelated" }}
     />
   );
 };
