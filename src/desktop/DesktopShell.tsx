@@ -28,7 +28,7 @@ import {
 } from "./components/icons";
 import { DESKTOP_APPS, getDesktopApp } from "./registry";
 import {
-  getPatternBackgroundImage,
+  getDesktopBackgroundStyle,
   useDesktopSettings,
 } from "./settings";
 import type {
@@ -555,14 +555,7 @@ function DesktopInner({
         settings.showIconShadow ? "" : " is-no-icon-shadow"
       }`}
       style={{
-        backgroundColor: settings.wallpaperColor,
-        backgroundImage: getPatternBackgroundImage(settings.wallpaperPattern),
-        backgroundSize:
-          settings.wallpaperPattern === "dots"
-            ? "16px 16px"
-            : settings.wallpaperPattern === "grid"
-              ? "24px 24px"
-              : undefined,
+        ...getDesktopBackgroundStyle(settings),
         fontFamily: desktopFontFamily,
       }}
     >

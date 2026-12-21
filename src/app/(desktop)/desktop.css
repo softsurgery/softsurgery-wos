@@ -1823,3 +1823,67 @@ body.win98-interacting iframe {
   align-items: center;
   gap: 10px;
 }
+
+.win98-cp-wallpaper-layout {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.win98-cp-wallpaper-list {
+  flex: 1;
+  min-width: 0;
+  height: 128px;
+  overflow-y: auto;
+  background: #ffffff;
+  border-top: 2px solid #808080;
+  border-left: 2px solid #808080;
+  border-right: 2px solid #dfdfdf;
+  border-bottom: 2px solid #dfdfdf;
+  box-shadow: inset 1px 1px 0 #0a0a0a, inset -1px -1px 0 #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.win98-cp-wallpaper-option {
+  width: 100%;
+  min-width: 0;
+  min-height: 19px;
+  padding: 2px 6px;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: #000000;
+  text-align: left;
+  font-size: 11px;
+  cursor: default;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.win98-cp-wallpaper-option:hover {
+  background: #eaeaea;
+  box-shadow: none;
+}
+
+.win98-cp-wallpaper-option.is-selected,
+.win98-cp-wallpaper-option.is-selected:hover {
+  background: #000080;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.win98-cp-wallpaper-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.win98-cp-wallpaper-controls select {
+  width: 100%;
+  background: #ffffff;
+  color: #000000;
+}

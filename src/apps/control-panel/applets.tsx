@@ -5,11 +5,14 @@ import Link from "next/link";
 import type { DesktopAppContext } from "@/desktop/types";
 import {
   DEFAULT_DESKTOP_SETTINGS,
+  WIN98_WALLPAPERS,
+  getDesktopBackgroundStyle,
   getPatternBackgroundImage,
   playRetroSound,
   useDesktopSettings,
   type DesktopFontMode,
   type DesktopPattern,
+  type WallpaperDisplay,
 } from "@/desktop/settings";
 import { DESKTOP_APPS } from "@/desktop/registry";
 
@@ -32,18 +35,7 @@ export function DisplayApplet() {
       <div className="win98-cp-monitor-wrap">
         <div
           className="win98-cp-monitor-screen"
-          style={{
-            backgroundColor: settings.wallpaperColor,
-            backgroundImage: getPatternBackgroundImage(
-              settings.wallpaperPattern,
-            ),
-            backgroundSize:
-              settings.wallpaperPattern === "dots"
-                ? "12px 12px"
-                : settings.wallpaperPattern === "grid"
-                  ? "20px 20px"
-                  : "auto",
-          }}
+          style={getDesktopBackgroundStyle(settings)}
         >
           <div className="win98-cp-mini-window">
             <div className="win98-cp-mini-title" />
@@ -54,7 +46,70 @@ export function DisplayApplet() {
       </div>
 
       <fieldset className="win98-cp-fieldset">
-        <legend>Wallpaper Color</legend>
+        <legend>Wallpaper</legend>
+        <div className="win98-cp-wallpaper-layout">
+          <div
+            className="win98-cp-wallpaper-list"
+            role="listbox"
+            aria-label="Select a wallpaper"
+          >
+            <button
+              type="button"
+              role="option"
+              aria-selected={settings.wallpaperImage === null}
+              className={`win98-cp-wallpaper-option${
+                settings.wallpaperImage === null ? " is-selected" : ""
+              }`}
+              onClick={() => updateSettings({ wallpaperImage: null })}
+            >
+              (None)
+            </button>
+            {WIN98_WALLPAPERS.map((wp) => {
+              const selected = settings.wallpaperImage === wp.src;
+              return (
+                <button
+                  key={wp.id}
+                  type="button"
+                  role="option"
+                  aria-selected={selected}
+                  className={`win98-cp-wallpaper-option${
+                    selected ? " is-selected" : ""
+                  }`}
+                  onClick={() =>
+                    updateSettings({
+                      wallpaperImage: wp.src,
+                      wallpaperDisplay: wp.defaultDisplay,
+                    })
+                  }
+                >
+                  {wp.name}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="win98-cp-wallpaper-controls">
+            <label htmlFor="cp-wallpaper-display">Display:</label>
+            <select
+              id="cp-wallpaper-display"
+              value={settings.wallpaperDisplay}
+              disabled={!settings.wallpaperImage}
+              onChange={(e) =>
+                updateSettings({
+                  wallpaperDisplay: e.target.value as WallpaperDisplay,
+                })
+              }
+            >
+              <option value="tile">Tile</option>
+              <option value="center">Center</option>
+              <option value="stretch">Stretch</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset className="win98-cp-fieldset">
+        <legend>Desktop Color</legend>
         <div className="win98-cp-swatch-grid">
           {WALLPAPER_SWATCHES.map((swatch) => (
             <button
@@ -86,24 +141,30 @@ export function DisplayApplet() {
         </div>
       </fieldset>
 
-      <fieldset className="win98-cp-fieldset">
-        <legend>Pattern Overlay</legend>
-        <div className="win98-cp-radio-row">
-          {(["none", "dots", "grid", "diagonal"] as DesktopPattern[]).map(
-            (pattern) => (
-              <label key={pattern} className="win98-cp-check">
-                <input
-                  type="radio"
-                  name="cp-pattern"
-                  checked={settings.wallpaperPattern === pattern}
-                  onChange={() => updateSettings({ wallpaperPattern: pattern })}
-                />
-                <span>{pattern.charAt(0).toUpperCase() + pattern.slice(1)}</span>
-              </label>
-            ),
-          )}
-        </div>
-      </fieldset>
+      {!settings.wallpaperImage && (
+        <fieldset className="win98-cp-fieldset">
+          <legend>Pattern Overlay</legend>
+          <div className="win98-cp-radio-row">
+            {(["none", "dots", "grid", "diagonal"] as DesktopPattern[]).map(
+              (pattern) => (
+                <label key={pattern} className="win98-cp-check">
+                  <input
+                    type="radio"
+                    name="cp-pattern"
+                    checked={settings.wallpaperPattern === pattern}
+                    onChange={() =>
+                      updateSettings({ wallpaperPattern: pattern })
+                    }
+                  />
+                  <span>
+                    {pattern.charAt(0).toUpperCase() + pattern.slice(1)}
+                  </span>
+                </label>
+              ),
+            )}
+          </div>
+        </fieldset>
+      )}
 
       <div className="win98-cp-actions">
         <button type="button" onClick={resetSettings}>
@@ -129,6 +190,33 @@ export function ThemesApplet() {
       description: "Teal desktop with classic pixelated MS Sans Serif.",
       patch: {
         wallpaperColor: "#008080",
+        wallpaperImage: null,
+        wallpaperPattern: "none",
+        fontMode: "classic",
+        showIconShadow: true,
+      },
+    },
+    {
+      id: "clouds",
+      name: "Windows 98 Clouds",
+      description: "The iconic blue sky and clouds wallpaper.",
+      patch: {
+        wallpaperColor: "#3a6ea5",
+        wallpaperImage: "/wallpapers/clouds.png",
+        wallpaperDisplay: "stretch",
+        wallpaperPattern: "none",
+        fontMode: "classic",
+        showIconShadow: true,
+      },
+    },
+    {
+      id: "setup",
+      name: "Windows 98 Setup",
+      description: "Classic teal-to-blue Windows 98 Setup backdrop.",
+      patch: {
+        wallpaperColor: "#008080",
+        wallpaperImage: "/wallpapers/setup.png",
+        wallpaperDisplay: "stretch",
         wallpaperPattern: "none",
         fontMode: "classic",
         showIconShadow: true,
@@ -140,6 +228,7 @@ export function ThemesApplet() {
       description: "Steel-blue background with clean sans-serif UI text.",
       patch: {
         wallpaperColor: "#3a6ea5",
+        wallpaperImage: null,
         wallpaperPattern: "none",
         fontMode: "sans",
         showIconShadow: true,
@@ -151,6 +240,7 @@ export function ThemesApplet() {
       description: "Deep navy with drafting grid overlay and monospace UI.",
       patch: {
         wallpaperColor: "#000080",
+        wallpaperImage: null,
         wallpaperPattern: "grid",
         fontMode: "mono",
         showIconShadow: false,
@@ -158,11 +248,13 @@ export function ThemesApplet() {
     },
     {
       id: "forest",
-      name: "Emerald Terminal",
-      description: "Muted forest green with subtle dotted matrix texture.",
+      name: "Forest Tile",
+      description: "Classic tiled Windows Forest background.",
       patch: {
         wallpaperColor: "#225544",
-        wallpaperPattern: "dots",
+        wallpaperImage: "/wallpapers/forest.png",
+        wallpaperDisplay: "tile",
+        wallpaperPattern: "none",
         fontMode: "classic",
         showIconShadow: true,
       },
@@ -193,10 +285,17 @@ export function ThemesApplet() {
                 className="win98-cp-theme-preview"
                 style={{
                   backgroundColor: preset.patch.wallpaperColor,
-                  backgroundImage: getPatternBackgroundImage(
-                    preset.patch.wallpaperPattern ?? "none",
-                  ),
-                  backgroundSize: "12px 12px",
+                  backgroundImage: preset.patch.wallpaperImage
+                    ? `url("${preset.patch.wallpaperImage}")`
+                    : getPatternBackgroundImage(
+                        preset.patch.wallpaperPattern ?? "none",
+                      ),
+                  backgroundSize: preset.patch.wallpaperImage
+                    ? preset.patch.wallpaperDisplay === "tile"
+                      ? "24px 24px"
+                      : "cover"
+                    : "12px 12px",
+                  backgroundPosition: "center",
                 }}
               />
               <span className="win98-cp-theme-meta">
