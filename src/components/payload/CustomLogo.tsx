@@ -11,13 +11,16 @@ export const Logo = ({ className }: LogoProps) => {
       className={cn("flex items-center gap-2.5 text-(--theme-text)", className)}
     >
       <img
-        src="/logo.svg"
-        alt="Web Visualizer Logo"
+        src="/logo.png"
+        alt="softsurgery Web OS Logo"
         width={28}
         height={28}
-        className="size-7 rounded-md object-contain"
+        className="size-7 object-contain"
+        style={{ imageRendering: "pixelated" }}
       />
-      <span className="text-xl font-semibold tracking-tight">Web Visualizer</span>
+      <span className="text-xl font-semibold tracking-tight">
+        softsurgery Web OS
+      </span>
     </div>
   );
 };
@@ -25,12 +28,12 @@ export const Logo = ({ className }: LogoProps) => {
 export const Icon = ({ className }: LogoProps) => {
   return (
     <img
-      src="/logo.svg"
-      alt="Web Visualizer Icon"
+      src="/logo.png"
+      alt="softsurgery Web OS Icon"
       width={24}
       height={24}
-      className={cn("size-6 rounded-md object-contain", className)}
+      className={cn("size-6 object-contain", className)}
+      style={{ imageRendering: "pixelated" }}
     />
   );
 };
-

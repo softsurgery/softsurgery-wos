@@ -1,42 +1,48 @@
-# Web Visualizer 🌐
+# softsurgery Web OS
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.3-black?style=flat&logo=next.js)](https://nextjs.org/)
-[![Payload CMS](https://img.shields.io/badge/Payload%20CMS-3.90-black?style=flat&logo=payloadcms)](https://payloadcms.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-black?style=flat&logo=next.js)](https://nextjs.org/)
+[![Payload CMS](https://img.shields.io/badge/Payload%20CMS-4.0--beta-black?style=flat&logo=payloadcms)](https://payloadcms.com/)
+[![React](https://img.shields.io/badge/React-19-61dafb?style=flat&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-blue?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=flat&logo=tailwindcss)](https://tailwindcss.com/)
-[![Docker Hub](https://img.shields.io/badge/Docker_Hub-Image-2496ed?style=flat&logo=docker)](https://hub.docker.com/repository/docker/softsurgery/web-visualizer/general)
+[![98.css](https://img.shields.io/badge/UI-98.css-008080?style=flat)](https://jdan.github.io/98.css/)
 
-A modern, responsive multi-URL dashboard and website visualizer built with **Next.js**, **TypeScript**, **Tailwind CSS v4**, and **Payload CMS**.
+A retro **Windows 98–inspired browser desktop environment** built with **Next.js (App Router)**, **98.css**, **TypeScript**, and **Payload CMS** (backed by PostgreSQL).
 
-Web Visualizer empowers teams and developers to curate, organize, monitor, and share collections of live web pages simultaneously across customizable grid layouts—featuring an intelligent reverse-proxy API that transparently bypasses restrictive iframe headers (`X-Frame-Options` and `CSP: frame-ancestors`).
+softsurgery Web OS ships with a windowed desktop shell, taskbar, Start menu, draggable icons, persistent desktop settings, and built-in apps—including **Web Visualizer** (a multi-URL dashboard and website previewer with a frame-header-stripping proxy) and a 10-applet **Control Panel**.
 
 ---
 
 ## ✨ Features
 
-- 🗂️ **Workspace & Group Management**: Group websites, dashboards, and tools into organized workspaces with custom ordering.
-- 🔒 **Privacy & Access Control**: 
-  - Toggle groups between **Private** (authenticated users only) and **Public**.
-  - Automatically generates unique secure UUIDs for sharing public groups with stakeholders without exposing administration rights.
-- 🔗 **Public Shareable Links (`/share/:uuid`)**: Share complete group dashboards via lightweight, dedicated share routes with zero navigation chrome.
-- 🖥️ **Responsive Desktop Viewport Simulation**: Simulates full 1280px desktop viewports for embedded pages, auto-scaling down via `ResizeObserver` to fit any card dimension without horizontal overflow or mobile layout shifts.
-- 📐 **Adaptive Grid Layouts & Drag-and-Drop**:
-  - Switch between **Small** (high density), **Medium** (2x2), **Large** (single column focus), and **List** views.
-  - Seamlessly reorder iframe cards with smooth drag-and-drop interactions powered by `@dnd-kit`.
-- 🛡️ **Intelligent Header-Stripping Proxy Middleware**:
-  - Automatically tests URLs against `X-Frame-Options` and `Content-Security-Policy: frame-ancestors` via `/api/check-frameable`.
-  - Transparently falls back to `/api/proxy?url=...` to strip blocking headers and inject permissive CORS headers for sites that forbid framing.
-  - Real-time visual status pills:
-    - 🟢 **Green**: Direct connection (native iframe support)
-    - 🟠 **Orange**: Proxied connection (restrictions bypassed)
-    - 🟡 **Yellow**: Testing connection / evaluating frameability
-- 🔍 **Site Details & Live Metadata Inspector (`/details/:urlId`)**:
-  - Dedicated drill-down view with expanded viewport preview.
-  - Built-in metadata scraper (`/api/metadata`) extracts page `<title>`, `<meta name="description">`, generator tags, and server headers.
-- 🎯 **Point to Center**: Vertically centers iframe scroll positions automatically upon loading for applications with content focused in the mid-page.
-- ⚙️ **Centralized Settings Navigation**: Relocated settings page (`/settings`) accessible from the sidebar for managing themes, authentication sessions, and preferences.
-- 🌓 **Dynamic Theme Switching**: Seamless Dark, Light, and System themes powered by `next-themes`.
-- ⏳ **Global Loading Spinner**: Smooth initialization state transitions preventing UI flicker during client hydration and database sync.
+### Desktop Environment (`src/desktop/`)
+- **Windows 98–Style Window Manager**: Draggable, resizable, minimizable, maximizable, and focus-ordered windows powered by `98.css`.
+- **Taskbar, Start Menu & Context Menu**: Launch registered apps, switch between open windows, arrange desktop icons, and access right-click actions.
+- **Draggable Desktop Shortcuts**: Reposition icons freely across the desktop with positions persisted to `localStorage` (`softsurgery-web-os:icon-positions`).
+- **Central App Registry**: Add new applications declaratively via [`src/desktop/registry.tsx`](./src/desktop/registry.tsx).
+- **Persistent Settings**: Desktop preferences (wallpaper, color, pattern, font mode, 24-hour clock, icon shadows, and sound effects) are stored in `localStorage` (`softsurgery-web-os:settings`) and synchronized across tabs.
+- **In-Desktop Browser Window**: Open external URLs inside a desktop window with automatic frameability detection and proxy fallback.
+
+### Built-in Applications (`src/apps/`)
+- **Web Visualizer (`web-visualizer`)**
+  - Organize websites into ordered **Groups** synced to PostgreSQL via Payload CMS.
+  - Toggle groups between **Private** (authenticated users) and **Public** (shareable via `/share/[uuid]`).
+  - Switch layouts between **Small Grid** (`sm`), **Medium Grid** (`md`), **Large Grid** (`lg`), and **List View** (`list`).
+  - **Point to Center** toggle for sites whose primary content sits mid-page.
+  - Automatic iframe header inspection (`/api/check-frameable`) with transparent fallback to `/api/proxy` to strip `X-Frame-Options` and `CSP: frame-ancestors`.
+  - Website metadata extraction via `/api/metadata` (`<title>`, `<meta name="description">`, generator, and server header).
+- **Control Panel (`control-panel`)** — 10 interactive applets:
+  - **Display**: Choose from 22 built-in classic wallpapers (tile, center, or stretch), custom colors/swatches, or pattern overlays (`none`, `dots`, `grid`, `diagonal`).
+  - **Themes**: One-click presets (Windows 98 Classic, Clouds, Setup, Windows 2000 Pro, Blueprint Grid, Forest Tile).
+  - **Date & Time**: Live clock readout and 12/24-hour taskbar clock toggle.
+  - **Fonts**: Switch between classic MS Sans Serif, modern sans-serif, and monospace typography.
+  - **Sounds**: Toggle retro UI sound effects synthesized via Web Audio (chime, chord, beep).
+  - **Folder Options**: Icon label drop-shadow toggle, icon arrangement, and installed app list.
+  - **Passwords**: Current session status and links to Sign In / Payload Admin.
+  - **Internet**: Quick-launch URL bar and shortcut to Web Visualizer.
+  - **Regional**: Browser locale, timezone, date, and number format preview.
+  - **System**: Viewport, screen resolution, platform info, and workspace data reset.
+- **Help (`help`)**: Built-in documentation window accessible from the desktop shell.
 
 ---
 
@@ -45,31 +51,32 @@ Web Visualizer empowers teams and developers to curate, organize, monitor, and s
 ```mermaid
 flowchart TD
     User([User Browser])
-    Visualizer[Web Visualizer Frontend]
+    Desktop[Desktop Shell & Window Manager]
+    Apps[Registered Apps: Web Visualizer, Control Panel, Help]
+    BrowserWin[In-Desktop Browser Window]
     CheckAPI["/api/check-frameable"]
     ProxyAPI["/api/proxy"]
     MetaAPI["/api/metadata"]
+    GroupsAPI["/api/groups/sync & /api/groups/share/:uuid"]
     Payload[Payload CMS Backend]
     Postgres[(PostgreSQL Database)]
     TargetWeb[External Web Page]
 
-    User -->|Views Dashboard / Share Link| Visualizer
-    Visualizer -->|1. Check Headers| CheckAPI
-    CheckAPI -->|HEAD / GET Request| TargetWeb
-
-    CheckAPI -->|Frameable = true| Visualizer
-    Visualizer -.->|Direct Embed| TargetWeb
-
-    CheckAPI -->|Frameable = false| Visualizer
-    Visualizer -->|2. Route through Proxy| ProxyAPI
-    ProxyAPI -->|Fetch & Strip Framing Headers| TargetWeb
-    ProxyAPI -->|Stream Body with Permissive Headers| Visualizer
-
-    Visualizer -->|Fetch Details| MetaAPI
+    User --> Desktop
+    Desktop --> Apps
+    Desktop --> BrowserWin
+    BrowserWin -->|1. Check Headers| CheckAPI
+    CheckAPI -->|HEAD / GET| TargetWeb
+    CheckAPI -->|Frameable = true| BrowserWin
+    BrowserWin -.->|Direct Embed| TargetWeb
+    CheckAPI -->|Frameable = false| ProxyAPI
+    ProxyAPI -->|Strip Framing Headers & Add CORS| TargetWeb
+    ProxyAPI --> BrowserWin
+    Apps -->|Fetch Details| MetaAPI
     MetaAPI -->|Extract Meta Tags| TargetWeb
-
-    Visualizer <-->|Sync State & Auth| Payload
-    Payload <-->|Store Groups, URLs & Users| Postgres
+    Apps <-->|Sync & Share Groups| GroupsAPI
+    GroupsAPI <--> Payload
+    Payload <--> Postgres
 ```
 
 ---
@@ -78,16 +85,15 @@ flowchart TD
 
 | Category | Technology |
 |---|---|
-| **Framework** | [Next.js](https://nextjs.org/) (App Router, Turbopack, Standalone Output) |
-| **Backend & CMS** | [Payload CMS v3](https://payloadcms.com/) with `@payloadcms/db-postgres` |
-| **Language** | [TypeScript](https://www.typescriptlang.org/) |
-| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) with `@tailwindcss/postcss` |
-| **Component Primitives** | Radix UI / Shadcn UI primitives |
-| **Drag and Drop** | [dnd-kit](https://dndkit.com/) |
-| **State & Data Fetching** | Zustand, TanStack React Query v5 |
-| **Icons & Theming** | Lucide React, `next-themes` |
+| **Framework** | [Next.js 16](https://nextjs.org/) (App Router, Standalone Output) |
+| **Backend & CMS** | [Payload CMS 4 beta](https://payloadcms.com/) with `@payloadcms/db-postgres` & Lexical editor |
+| **Frontend** | [React 19](https://react.dev/), [TypeScript 6](https://www.typescriptlang.org/) |
+| **Retro Desktop UI** | [98.css](https://jdan.github.io/98.css/), custom pixel icons & wallpapers |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) (`@tailwindcss/postcss`), `tw-animate-css` |
+| **UI Primitives & Icons** | Radix UI, Shadcn, Lucide React, Vaul |
+| **State & Data Fetching** | Zustand, TanStack React Query v5, Axios |
 | **Linting** | [Oxlint](https://oxc.rs/) |
-| **Containerization** | Docker, Docker Compose, Alpine Linux |
+| **Containerization** | Docker (multi-stage Alpine build), Docker Compose, PostgreSQL 16 |
 
 ---
 
@@ -95,239 +101,186 @@ flowchart TD
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (v18.0 or v20/v22 recommended)
-- [Yarn](https://yarnpkg.com/) or `npm`
-- [PostgreSQL](https://www.postgresql.org/) (v14 or higher) or Docker
+- **Node.js** `>=24.22.1` (see `engines` in [`package.json`](./package.json))
+- **pnpm** `10.34.9` (via Corepack or standalone)
+- **PostgreSQL** (v14+ recommended) or Docker
 
-### Local Installation
+### Local Setup
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
-   cd web-visualizer
+   git clone https://github.com/softsurgery/softsurgery-wos.git
+   cd softsurgery-wos
    ```
 
 2. **Install dependencies**:
    ```bash
-   yarn install
-   # or
-   npm install
+   pnpm install
    ```
 
-3. **Configure Environment Variables**:
-   Create a `.env` file from `.env.example`:
+3. **Configure environment variables**:
    ```bash
    cp .env.example .env
    ```
-   Configure your database connection and secret key:
+   Edit `.env`:
    ```env
    PAYLOAD_SECRET=your-secure-random-secret-key-at-least-32-chars
    POSTGRES_URL=postgres://postgres:postgres@127.0.0.1:5432/web_visualizer
    DATABASE_URI=postgres://postgres:postgres@127.0.0.1:5432/web_visualizer
-   PORT=3000
    ```
 
 4. **Start the development server**:
    ```bash
-   yarn dev
+   pnpm dev
    ```
 
-5. Access the application:
-   - **Dashboard**: [http://localhost:3000](http://localhost:3000)
+5. **Open in your browser**:
+   - **Desktop OS**: [http://localhost:3000](http://localhost:3000)
    - **Payload Admin**: [http://localhost:3000/admin](http://localhost:3000/admin)
 
 ---
 
-## 📜 Available Scripts
+## 📜 Scripts
 
 | Command | Description |
 |---|---|
-| `yarn dev` | Runs the Next.js development server with hot-reload and Turbopack. |
-| `yarn build` | Builds the optimized production application with standalone output. |
-| `yarn start` | Starts the production server from compiled assets. |
-| `yarn lint` | Runs [Oxlint](https://oxc.rs/) for ultra-fast code verification. |
-| `yarn payload` | Executes Payload CMS CLI commands. |
+| `pnpm dev` | Starts the Next.js development server. |
+| `pnpm build` | Runs `payload build` to produce the production build (standalone output). |
+| `pnpm start` | Starts the production Next.js server. |
+| `pnpm lint` | Runs [Oxlint](https://oxc.rs/) across the repository. |
+| `pnpm payload` | Runs the Payload CMS CLI. |
 
 ---
 
-## 🐳 Docker & Docker Compose Deployment
+## 🐳 Docker & CI/CD
 
-The official Docker image is available on [Docker Hub](https://hub.docker.com/repository/docker/softsurgery/web-visualizer/general).
-
-The repository includes a production-grade multi-stage `Dockerfile` (leveraging Alpine Linux and Next.js standalone output for minimal image size) and a full-stack `docker-compose.yml`.
-
-### Option A: Docker Compose (App + PostgreSQL)
-
-Run the entire stack with a single command:
+### Docker Compose (App + PostgreSQL 16)
 
 ```bash
-# Build and start services in the background
+# Build and start in the background
 docker compose up -d --build
 
-# Inspect service logs
+# Follow app logs
 docker compose logs -f app
 
-# Tear down services
+# Stop and remove containers
 docker compose down
 ```
 
-### Option B: Build and Run Standalone Docker Container
+### Standalone Docker Image
 
 ```bash
-# Build the Docker image
-docker build -t web-visualizer:latest .
+docker build -t softsurgery-web-os:latest .
 
-# Run the container connecting to an external or host Postgres instance
 docker run -d \
   -p 3000:3000 \
-  --name web-visualizer \
+  --name softsurgery-web-os \
   -e PAYLOAD_SECRET="your-secure-payload-secret" \
   -e DATABASE_URI="postgres://postgres:postgres@host.docker.internal:5432/web_visualizer" \
-  web-visualizer:latest
+  softsurgery-web-os:latest
 ```
 
----
+> **Note:** [`docker-compose.yml`](./docker-compose.yml) currently uses container names `web-visualizer-app` / `web-visualizer-postgres` and database name `web_visualizer`.
 
-## 🚢 Automated CI/CD: Push to Docker Hub
+### GitHub Actions
 
-A production GitHub Actions workflow is provided at [`.github/workflows/docker-publish.yml`](file:///.github/workflows/docker-publish.yml).
+The workflow at [`.github/workflows/docker-publish.yml`](./.github/workflows/docker-publish.yml) builds multi-architecture (`linux/amd64`, `linux/arm64`) images using QEMU and Docker Buildx:
+- Pushes to `main`, `develop`, and `v*.*.*` tags publish to Docker Hub.
+- Pull requests to `main` perform a build-only dry run.
+- Manual `workflow_dispatch` supports a custom `tag` input.
 
-### Workflow Capabilities
-- **Multi-Platform Builds**: Automatically compiles `linux/amd64` and `linux/arm64` images via QEMU and Docker Buildx.
-- **Automated Triggers**:
-  - Pushes to `main` tag as `:latest` and branch name.
-  - Pushes to `develop` tag as `:develop`.
-  - Git Release Tags (`v*.*.*`) tag semver releases (`:1.0.0`, `:1.0`, `:1`).
-  - Pull Requests run a dry-run compile without publishing.
-  - **Manual Trigger** (`workflow_dispatch`) with custom tag parameter.
-- **GitHub Layer Caching**: Leverages GitHub Actions Cache (`type=gha`) for fast incremental builds.
-
-### Required GitHub Secrets
-In your GitHub repository, go to **Settings > Secrets and variables > Actions > Secrets** and add:
-
-| Secret | Description | Example |
-|---|---|---|
-| `DOCKERHUB_USERNAME` | Your Docker Hub account username or organization | `myusername` |
-| `DOCKERHUB_TOKEN` | Docker Hub Personal Access Token with write permissions | `dckr_pat_...` |
-| `DOCKERHUB_REPO` *(Optional)* | Custom image repository (defaults to `<DOCKERHUB_USERNAME>/web-visualizer`) | `myorg/web-visualizer` |
+Required repository secrets:
+- `DOCKERHUB_USERNAME`
+- `DOCKERHUB_TOKEN`
+- `DOCKERHUB_REPO` *(optional; defaults to `<DOCKERHUB_USERNAME>/web-visualizer`)*
 
 ---
 
 ## 📡 API Reference
 
-Web Visualizer exposes internal API endpoints for proxying, verification, and workspace state synchronization:
-
-### 1. Check Frameability
-`GET /api/check-frameable?url=<target_url>`
-- **Description**: Inspects HTTP response headers (`X-Frame-Options` and `Content-Security-Policy: frame-ancestors`) to determine if a website allows iframe embedding.
-- **Response**:
-  ```json
-  { "frameable": true }
-  ```
-
-### 2. Header-Stripping Proxy
-`GET /api/proxy?url=<target_url>`
-- **Description**: Reverse-proxies the target webpage, stripping restrictive framing headers (`x-frame-options`, `content-security-policy`, `strict-transport-security`) and injecting permissive CORS headers.
-- **Methods Supported**: `GET`, `POST`, `PUT`, `DELETE`
-
-### 3. Website Metadata Scraper
-`GET /api/metadata?url=<target_url>`
-- **Description**: Scrapes metadata from target webpage HTML to populate the Details Inspector view.
-- **Response**:
-  ```json
-  {
-    "title": "Example Domain",
-    "description": "Domain for use in illustrative examples in documents",
-    "generator": "WordPress 6.4",
-    "server": "cloudflare"
-  }
-  ```
-
-### 4. Group Synchronization
-`POST /api/groups/sync`
-- **Description**: Synchronizes groups, ordering, layout preference, and URL configurations for the authenticated user with the Payload database.
-- **Auth**: Requires valid Payload session / JWT header.
-
-### 5. Public Share Group
-`GET /api/groups/share/:uuid`
-- **Description**: Fetches public group data by UUID or name without requiring user authentication. Returns 404 if the group is set to private.
+| Endpoint | Method(s) | Description |
+|---|---|---|
+| `/api/check-frameable?url=<target>` | `GET` | Checks `X-Frame-Options` and `Content-Security-Policy: frame-ancestors` via `HEAD` (falling back to `GET` on `405`). Returns `{ "frameable": boolean }`. |
+| `/api/proxy?url=<target>` | `GET`, `POST`, `PUT`, `DELETE` | Proxies the target URL while stripping `x-frame-options`, `content-security-policy`, `content-security-policy-report-only`, and `strict-transport-security`, and setting permissive CORS headers. |
+| `/api/metadata?url=<target>` | `GET` | Fetches the target page HTML and extracts `title`, `description`, `generator`, and `server` header. |
+| `/api/groups/sync` | `POST` | Authenticated endpoint that syncs an array of groups (matching by `uuid`, `id`, or `name`), updates ordering, creates new groups, and deletes removed groups for the signed-in user. |
+| `/api/groups/share/[uuid]` | `GET` | Returns a group by `uuid`, URL-decoded `name`, or numeric `id`. Public groups are accessible without auth; private groups require ownership. Returns `404` otherwise. |
+| `/api/[...slug]` | `*` | Auto-generated Payload CMS REST API routes. |
 
 ---
 
-## ⚙️ Environment Variables Reference
+## ⚙️ Environment Variables
 
 | Variable | Required | Default | Description |
 |---|:---:|---|---|
-| `PAYLOAD_SECRET` | **Yes** | — | Strong secret string used to sign auth tokens and encrypt Payload CMS data. |
-| `DATABASE_URI` | **Yes** | — | PostgreSQL connection string (`postgres://user:pass@host:port/dbname`). |
-| `POSTGRES_URL` | No | Fallback to `DATABASE_URI` | Alternative environment variable for Postgres connection string. |
-| `PORT` | No | `3000` | Port on which the application server listens. |
-| `NODE_ENV` | No | `development` | Node environment (`development` or `production`). |
-| `NEXT_TELEMETRY_DISABLED` | No | `1` | Disables anonymous Next.js telemetry collection. |
+| `PAYLOAD_SECRET` | **Yes** (prod) | Dev fallback in `payload.config.ts` | Secret used by Payload CMS for signing auth tokens and encryption. |
+| `DATABASE_URI` | **Yes** (prod) | Fallback to `POSTGRES_URL` / localhost | PostgreSQL connection URI. |
+| `POSTGRES_URL` | No | Fallback in `payload.config.ts` | Alternative PostgreSQL connection URI variable. |
+| `PORT` | No | `3000` | Server listening port. |
+| `HOSTNAME` | No | `0.0.0.0` (in Docker) | Bind address for the production server. |
+| `NODE_ENV` | No | `development` | Runtime environment (`development` or `production`). |
+| `NEXT_TELEMETRY_DISABLED` | No | `1` (in Docker) | Disables Next.js telemetry. |
 
 ---
 
 ## 📁 Directory Structure
 
 ```text
-web-visualizer/
-├── .github/
-│   └── workflows/
-│       └── docker-publish.yml   # Multi-arch Docker Hub automated CI/CD
-├── public/                      # Static assets & brand icons
+softsurgery-web-os/
+├── .github/workflows/
+│   └── docker-publish.yml          # Multi-arch Docker Hub CI/CD workflow
+├── public/
+│   ├── icons/                      # Pixelated 16px & 32px desktop/app icons
+│   ├── wallpapers/                 # 22 classic retro desktop wallpapers
+│   ├── favicon.ico
+│   └── logo.png
 ├── src/
-│   ├── app/                     # Next.js App Router
-│   │   ├── (app)/               # Application views
-│   │   │   ├── details/[urlId]/ # Website metadata and inspector view
-│   │   │   ├── settings/        # Centralized settings & account view
-│   │   │   ├── share/[uuid]/    # Public shareable clean group view
-│   │   │   ├── layout.tsx       # Root layout
-│   │   │   ├── ClientLayout.tsx # Global responsive shell & provider wiring
-│   │   │   └── page.tsx         # Main dashboard view
-│   │   ├── (payload)/           # Payload CMS admin routes (/admin)
-│   │   └── api/                 # API endpoints
-│   │       ├── check-frameable/ # Frameability evaluator
-│   │       ├── groups/          # Group sync & public share APIs
-│   │       ├── metadata/        # Meta tag extractor
-│   │       └── proxy/           # CORS & frame header stripper proxy
-│   ├── components/              # Modular UI components
-│   │   ├── layout/              # Sidebar, Header, Footer
-│   │   ├── main/                # Iframe cards, Group views, Grid controls
-│   │   ├── settings/            # Settings view
-│   │   ├── shared/              # Reusable spinners & dialogs
-│   │   └── ui/                  # Radix UI primitives & custom inputs
-│   ├── contexts/                # React context providers (UI, Intro, Footer)
-│   ├── hooks/                   # Custom hooks (dnd-kit reordering, visualizer store)
-│   ├── payload/                 # Payload configuration & schema collections
-│   │   └── collections/         # Users and Groups collection schemas
-│   ├── types.ts                 # Shared TypeScript models
-│   └── index.css                # Tailwind CSS v4 variables & styles
-├── Dockerfile                   # Multi-stage production container image
-├── docker-compose.yml           # Local & production compose stack
-├── next.config.mjs              # Next.js config with standalone output
-├── payload.config.ts            # Payload CMS configuration
-└── package.json                 # Dependencies and scripts
+│   ├── api/                        # Client API wrappers & TanStack Query helpers
+│   ├── app/
+│   │   ├── (desktop)/              # Desktop OS routes
+│   │   │   ├── desktop/page.tsx
+│   │   │   ├── share/[uuid]/page.tsx
+│   │   │   ├── desktop.css
+│   │   │   ├── layout.tsx
+│   │   │   └── page.tsx
+│   │   ├── (payload)/              # Payload CMS admin (/admin) & REST API
+│   │   └── api/                    # Custom Next.js route handlers
+│   │       ├── check-frameable/
+│   │       ├── groups/
+│   │       │   ├── share/[uuid]/
+│   │       │   └── sync/
+│   │       ├── metadata/
+│   │       └── proxy/
+│   ├── apps/                       # Built-in desktop applications
+│   │   ├── control-panel/          # 10-applet Control Panel app
+│   │   └── web-visualizer/         # Multi-URL group visualizer & sharing app
+│   ├── components/
+│   │   └── payload/                # Custom Payload logo, theme bridge & redirect
+│   ├── desktop/                    # Window manager, shell, registry & settings
+│   │   ├── components/             # Win98Window, BrowserWindow, Help, ContextMenu, Icons
+│   │   ├── DesktopShell.tsx
+│   │   ├── registry.tsx            # Central desktop app registry
+│   │   ├── settings.ts             # Wallpapers, themes & localStorage persistence
+│   │   └── types.ts
+│   ├── lib/                        # Auth routing and Payload auth helpers
+│   ├── payload/collections/        # Payload schemas (Users, Groups)
+│   ├── middleware.ts
+│   ├── payload.css
+│   └── types.ts
+├── Dockerfile                      # Multi-stage Alpine standalone build
+├── docker-compose.yml              # App + PostgreSQL 16 compose stack
+├── next.config.mjs                 # Next.js config with Payload wrapper
+├── payload.config.ts               # Payload CMS configuration
+└── package.json
 ```
 
 ---
 
-## 💡 Usage Guide
+## 🧩 Adding a New Desktop App
 
-### 1. Creating Groups & Adding URLs
-- Click **+ Add Group** in the left sidebar to create categories (e.g. *Monitoring*, *Design Systems*, *Production APIs*).
-- Click **Add URL** in the header to add site links with custom titles.
-- Toggle **Point to Center** if the target page has critical content located in the center.
-
-### 2. Privacy & Sharing Dashboards
-- In group settings, toggle **Public** to make the dashboard accessible to team members.
-- Copy the public share link (`/share/<uuid>`). Anyone with the link can view live pages with zero UI clutter.
-
-### 3. Layout Switching & Reordering
-- Use the layout switcher in the top right to switch between **Small Grid** (`3x3`), **Medium Grid** (`2x2`), **Large Focus** (`1 col`), or **List View**.
-- Drag and drop cards by their drag handles to customize order; changes persist automatically.
-
-### 4. Inspecting Sites
-- Click on an iframe card to open the **Website Details** view, displaying response headers, meta descriptions, generators, and an expanded viewport preview.
+1. Create your app under `src/apps/<app-id>/`.
+2. Register it in `DESKTOP_APPS` inside [`src/desktop/registry.tsx`](./src/desktop/registry.tsx) with an `id`, `label`, `renderIcon`, `defaultSize`, optional `getStatusFields` / `showInStartMenu`, and a `render(context)` function.
+3. The app automatically appears on the desktop and in the Start menu (unless `showInStartMenu: false`).
 
 ---
 
